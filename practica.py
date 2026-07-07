@@ -13,7 +13,18 @@ def menu_principal():
         if opcion == "1":
             print("-> Aquí irá la lógica para registrar.")
         elif opcion == "2":
-            print("-> Aquí irá la lógica para mostrar.")
+            print("\n--- REGISTROS ACTUALES DEL NEGOCIO ---")
+            
+            # Validamos si la lista está vacía
+            if len(datos_negocio) == 0:
+                print("📭 No hay ningún artículo registrado todavía.")
+            else:
+                # Recorremos la lista usando un bucle for (índice y elementos)
+                for indice, articulo in enumerate(datos_negocio, start=1):
+                    # Manipulamos los strings con métodos como .upper() o .capitalize()
+                    nombre_formateado = articulo["nombre"].capitalize()
+                    print(f"{indice}. Producto: {nombre_formateado} | Cantidad en Stock: {articulo['cantidad']}")
+            
         elif opcion == "3":
             print("👋 Saliendo del sistema. ¡Mucho éxito!")
             break  # Rompe el bucle para terminar el programa
@@ -39,6 +50,7 @@ def menu_principal():
                 
             except ValueError:
                 print("❌ Error crítico: La cantidad debe ser un número entero válido.")
+            
 
 # Llamamos a la función para que se ejecute el menú
 menu_principal()
