@@ -19,6 +19,26 @@ def menu_principal():
             break  # Rompe el bucle para terminar el programa
         else:
             print("❌ Opción inválida. Intente nuevamente.")
+        if opcion == "1":
+            print("\n--- REGISTRAR NUEVO ELEMENTO ---")
+            nombre = input("Ingrese el nombre del artículo: ").strip()
+            
+            if nombre == "":
+                print("❌ El nombre no puede quedar vacío.")
+                continue
+                
+            # Manejo de excepciones para validar que el stock sea un número válido
+            try:
+                cantidad = int(input(f"Ingrese la cantidad para '{nombre}': "))
+                
+                # Guardamos los datos juntos como un diccionario pequeño dentro de nuestra lista
+                articulo = {"nombre": nombre, "cantidad": cantidad}
+                datos_negocio.append(articulo)
+                
+                print(f"✅ '{nombre}' registrado con éxito con {cantidad} unidades.")
+                
+            except ValueError:
+                print("❌ Error crítico: La cantidad debe ser un número entero válido.")
 
 # Llamamos a la función para que se ejecute el menú
 menu_principal()
